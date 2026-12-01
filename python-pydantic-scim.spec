@@ -20,6 +20,9 @@ Pydantic types for SCIM.
 
 %prep
 %setup -q -n pydantic-scim-0.0.8
+# The version is read from _version.py. setup_requires still asks pip for
+# setuptools_scm, and the ABF build has no network.
+sed -i '/setup_requires=\[/,/],/d' setup.py
 
 %files
 %license LICENSE
